@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Edit Book{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4 shadow">
+            <h3 class="mb-3">Edit Book</h3>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    {{ form.title }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Author</label>
+                    {{ form.author }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Published Date</label>
+                    {{ form.published_date }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    {{ form.category }}
+                    {% if form.category.errors %}
+                    <div class="text-danger">{{ form.category.errors }}</div>
+                    {% endif %}
+                 </div>
+
+                <!-- Show current image -->
+                <div class="mb-3">
+                    <label class="form-label">Current Cover</label><br>
+                    {% if book.cover_image %}
+                        <img src="{{ book.cover_image.url }}" width="120" class="img-thumbnail mb-2">
+                    {% else %}
+                        <p class="text-muted">No cover uploaded</p>
+                    {% endif %}
+                </div>
+
+                <!-- Upload new image -->
+                <div class="mb-3">
+                    <label class="form-label">Change Cover Image</label>
+                    {{ form.cover_image }}
+                </div>
+
+                <button class="btn btn-warning w-100">Update</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

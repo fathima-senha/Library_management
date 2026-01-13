@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Books{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>All Books</h2>
+
+    {% if request.session.username %}
+    <a href="{% url 'create_book' %}" class="btn btn-primary">
+        + Add Book
+    </a>
+    {% endif %}
+</div>
+
+ <!-- Category Filter -->
+{% comment %} <form method="get" class="mb-3 d-flex align-items-center gap-2">
+    <label for="category" class="mb-0">Filter by Category:</label>
+    <select name="category" id="category" class="form-select w-auto">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+        <option value="{{ cat.id }}" {% if selected_category == cat.id|stringformat:"s" %}selected{% endif %}>
+            {{ cat.name }}
+        </option>
+        {% endfor %}
+    </select>
+    <button class="btn btn-secondary">Filter</button>
+</form>  {% endcomment %}
+
+<div class="row row-cols-1 row-cols-md-4 g-2">
+    {% for book in books %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            {% if book.cover_image %}
+            <img src="{{ book.cover_image.url }}" class="card-img-top" alt="{{ book.title }}">
+            {% else %}
+            <img src="https://via.placeholder.com/150x200?text=No+Image" class="card-img-top" alt="No cover">
+            {% endif %}
+            
+            <div class="card-body">
+                <h5 class="card-title">{{ book.title }}</h5>
+                <p class="card-text">Author: {{ book.author }}</p>
+                <p class="card-text">Published: {{ book.published_date }}</p>
+                <p class="card-text">Category: {{ book.category.name }}</p>
+            </div>
+
+            {% if request.session.username %}
+            <div class="card-footer d-flex justify-content-between">
+                <a href="{% url 'edit_book' book.id %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'delete_book' book.id %}" class="btn btn-sm btn-danger">Delete</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Book added successfully!</h2>
+
+<a href="{% url 'create_book' %}">Add another book</a><br>
+<a href="{% url 'list_books' %}">View all books</a>
+
+{% endblock %}

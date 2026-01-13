@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Add a Book</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Display non-field errors -->
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <!-- Title -->
+    <div class="mb-3">
+        {{ form.title.label_tag }}
+        {{ form.title }}
+        {% if form.title.errors %}
+            <div class="text-danger">{{ form.title.errors }}</div>
+        {% endif %}
+    </div>
+
+    <!-- Author -->
+    <div class="mb-3">
+        {{ form.author.label_tag }}
+        {{ form.author }}
+        {% if form.author.errors %}
+            <div class="text-danger">{{ form.author.errors }}</div>
+        {% endif %}
+    </div>
+
+    <!-- Published Date -->
+    <div class="mb-3">
+        {{ form.published_date.label_tag }}
+        {{ form.published_date }}
+        {% if form.published_date.errors %}
+            <div class="text-danger">{{ form.published_date.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <!-- Category -->
+<div class="mb-3">
+    {{ form.category.label_tag }}
+    {{ form.category }}
+    {% if form.category.errors %}
+        <div class="text-danger">{{ form.category.errors }}</div>
+    {% endif %}
+</div>
+
+
+    <!-- Cover Image -->
+    <div class="mb-3">
+        {{ form.cover_image.label_tag }}
+        {{ form.cover_image }}
+        {% if form.cover_image.errors %}
+            <div class="text-danger">{{ form.cover_image.errors }}</div>
+        {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Book</button>
+</form>
+{% endblock %}
